@@ -132,8 +132,13 @@ picks the **anon or publishable** key and writes `.env` from `.env.example`'s tw
 only which key it used. That output can include the secret / service-role key: never print it,
 never write it anywhere.
 
-The free plan allows two active free projects per organization: if creation is refused for
-that, tell them their options (pause an old project, or upgrade) and let them choose.
+If they already made the project in the dashboard (so you don't have its password),
+`npx supabase link --project-ref <ref>` and `npx supabase db push --remote --yes` also work
+through the CLI sign-in, without `--password`.
+
+The free plan allows two active free projects per person (across their organizations): if
+creation is refused for that, tell them their options (pause an old project, or upgrade) and let
+them choose.
 
 `.env` holds `VITE_SUPABASE_URL=https://<ref>.supabase.co` and that anon or publishable key only.
 
@@ -180,9 +185,14 @@ npx vercel@69 project create <app-name-lowercase-dashes>
 npx vercel@69 link --yes --project <app-name-lowercase-dashes>
 npx vercel@69 env add VITE_SUPABASE_URL --environment production,preview --value "<url>" --no-sensitive --yes
 npx vercel@69 env add VITE_SUPABASE_ANON_KEY --environment production,preview --value "<anon key>" --no-sensitive --yes
-npx vercel@69 git connect --yes
-npx vercel@69 deploy --prod
+npx vercel@69 git connect "$(git remote get-url origin)" --yes   # their repo, not the kit (upstream)
+npx vercel@69 deploy --prod --yes
 ```
+
+Name `origin` explicitly: with an `upstream` remote, a bare `git connect --yes` can pick the kit's
+public repo. The production address is `https://<app-name-lowercase-dashes>.vercel.app` when
+that name is free (`npx vercel@69 inspect <deployment>` lists the aliases); deployment URLs also
+carry their Vercel team's name.
 
 The anon key is public by design (it's in every visitor's browser), so `--value` is fine for
 it. `deploy` uploads this folder: `.vercelignore` keeps `.env`, `.env.setup` and data files out

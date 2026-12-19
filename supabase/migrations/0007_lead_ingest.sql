@@ -37,7 +37,7 @@
 begin;
 
 create table inbound_events (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     source text not null,
     payload jsonb not null,
     payload_hash text not null unique,

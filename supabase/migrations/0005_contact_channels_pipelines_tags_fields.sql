@@ -73,7 +73,7 @@ $$;
 -- 2. Contact channels
 -- ============================================================
 create table contact_phones (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     contact_id uuid not null references contacts(id) on delete cascade,
     phone_e164 text check (phone_e164 ~ '^\+[1-9][0-9]{7,14}$'),  -- NULL = couldn't normalize; see raw
     raw text not null check (btrim(raw) <> ''),                     -- as entered / imported
@@ -91,7 +91,7 @@ create table contact_phones (
 );
 
 create table contact_emails (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     contact_id uuid not null references contacts(id) on delete cascade,
     email text not null check (email = lower(btrim(email)) and email <> ''),
     label text not null default 'other'
@@ -111,7 +111,7 @@ create table contact_emails (
 -- 3. Pipelines + stages
 -- ============================================================
 create table pipelines (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     name text not null unique,
     sort_order integer not null default 0,
     is_default boolean not null default false,   -- where legacy stage writes and unrouted leads land
@@ -123,7 +123,7 @@ create table pipelines (
 );
 
 create table pipeline_stages (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     pipeline_id uuid not null references pipelines(id),
     label text not null,
     sort_order integer not null default 0,
@@ -144,7 +144,7 @@ create table pipeline_stages (
 -- 4. Tags
 -- ============================================================
 create table tags (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     label text not null,
     color text,
     is_archived boolean not null default false,
@@ -176,7 +176,7 @@ create table deal_tags (
 -- 5. Custom fields
 -- ============================================================
 create table field_definitions (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     entity text not null check (entity in ('contact', 'deal')),
     key text not null check (key ~ '^[a-z][a-z0-9_]*$'),   -- key inside custom_fields jsonb
     label text not null,

@@ -72,7 +72,7 @@ alter table pipeline_stages
 -- 2. Stage history (trigger-written, append-only)
 -- ============================================================
 create table deal_stage_history (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     deal_id uuid not null references deals(id) on delete cascade,
     pipeline_id uuid references pipelines(id),
     from_stage_id uuid references pipeline_stages(id),
@@ -115,7 +115,7 @@ create trigger trg_deals_0_stage_history
 -- 3. Follow-up engine tables
 -- ============================================================
 create table dispositions (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     label text not null unique,
     hotkey char(1) unique,
     color text,
@@ -132,7 +132,7 @@ create table dispositions (
 );
 
 create table cadences (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     name text not null unique,
     anchor text not null default 'enrolled_at' check (anchor in ('enrolled_at', 'lead_created')),
     is_default boolean not null default false,
@@ -144,7 +144,7 @@ create table cadences (
 );
 
 create table cadence_steps (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     cadence_id uuid not null references cadences(id) on delete cascade,
     step_no integer not null check (step_no > 0),
     offset_days integer not null check (offset_days >= 0),   -- from the cadence anchor
@@ -157,7 +157,7 @@ create table cadence_steps (
 );
 
 create table cadence_enrollments (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     deal_id uuid not null references deals(id) on delete cascade,
     cadence_id uuid not null references cadences(id),
     current_step_no integer not null default 0,   -- last step whose task was created
@@ -171,7 +171,7 @@ create table cadence_enrollments (
 );
 
 create table follow_up_sessions (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     user_id uuid references auth.users(id),
     started_at timestamptz not null default now(),
     ended_at timestamptz,
@@ -179,7 +179,7 @@ create table follow_up_sessions (
 );
 
 create table scheduled_jobs (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     run_at timestamptz not null,
     kind text not null check (kind in ('send_sms', 'create_task', 'run_actions', 'webhook')),
     payload jsonb not null default '{}',
@@ -195,7 +195,7 @@ create table scheduled_jobs (
 -- 4. Automation rules + run log (GHL workflows / enrollment history / execution logs)
 -- ============================================================
 create table automation_rules (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     name text not null,
     trigger_type text not null check (trigger_type in
         ('deal_created', 'stage_changed', 'tag_added', 'inbound_lead', 'deal_stale', 'task_completed')),
@@ -212,7 +212,7 @@ create table automation_rules (
 );
 
 create table automation_runs (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     rule_id uuid references automation_rules(id),
     deal_id uuid references deals(id) on delete cascade,
     trigger_type text not null,
@@ -225,7 +225,7 @@ create table automation_runs (
 );
 
 create table automation_run_steps (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     run_id uuid not null references automation_runs(id) on delete cascade,
     step_no integer not null,
     action_type text not null,
@@ -240,7 +240,7 @@ create table automation_run_steps (
 -- filters: {"groups": [[{"field": "...", "op": "...", "value": ...}, ...], ...]}
 --          groups are OR'd, conditions inside a group are AND'd (same as GHL).
 create table saved_views (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     entity text not null default 'deal' check (entity in ('deal', 'contact')),
     name text not null,
     filters jsonb not null default '{"groups": []}' check (jsonb_typeof(filters) = 'object'),

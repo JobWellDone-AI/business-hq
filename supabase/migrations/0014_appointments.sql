@@ -27,7 +27,7 @@ alter table profiles
   add column if not exists google_calendar_id text;
 
 create table if not exists appointments (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     title text not null check (btrim(title) <> ''),
     appointment_type text not null default 'call'
       check (appointment_type in ('call', 'site_visit', 'meeting', 'closing', 'other')),

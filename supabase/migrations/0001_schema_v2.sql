@@ -30,7 +30,7 @@ create table profiles (
 
 -- ---------- Customizable lookup values ----------
 create table lookup_values (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     category text not null,   -- pipeline_stage | deal_strategy | lead_temperature | lead_source | task_type | priority
     label text not null,
     sort_order integer not null default 0,
@@ -47,7 +47,7 @@ create table lookup_values (
 
 -- ---------- Contacts (contacts) ----------
 create table contacts (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     full_name text not null,
     primary_phone text,
     secondary_phone text,
@@ -64,7 +64,7 @@ create table contacts (
 
 -- ---------- Realtors ----------
 create table realtors (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     full_name text not null,
     brokerage text,
     phone text,
@@ -85,7 +85,7 @@ create table realtors (
 
 -- ---------- Title companies ----------
 create table title_companies (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     company_name text not null,
     contact_person text,
     phone text,
@@ -102,7 +102,7 @@ create table title_companies (
 
 -- ---------- Buyers ----------
 create table buyers (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     full_name text not null,
     phone text,
     email text,
@@ -120,7 +120,7 @@ create table buyers (
 
 -- ---------- Deals (property folded in) ----------
 create table deals (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     -- primary contact kept inline for convenience; co-owners via deal_contacts
     primary_contact_id uuid references contacts(id),
     realtor_id uuid references realtors(id),
@@ -175,7 +175,7 @@ create table deal_contacts (
 
 -- ---------- Tasks ----------
 create table tasks (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     deal_id uuid references deals(id) on delete cascade,
     contact_id uuid references contacts(id),
     assigned_to uuid references auth.users(id),
@@ -195,7 +195,7 @@ create table tasks (
 
 -- ---------- Activities (timeline) ----------
 create table activities (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     deal_id uuid references deals(id) on delete cascade,
     contact_id uuid references contacts(id),
     user_id uuid references auth.users(id),
@@ -208,7 +208,7 @@ create table activities (
 
 -- ---------- Proposals (history) ----------
 create table proposals (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     deal_id uuid references deals(id) on delete cascade,
     proposal_amount numeric(12,2) not null,
     proposal_date date not null default current_date,
@@ -221,7 +221,7 @@ create table proposals (
 
 -- ---------- Buyer interest (buyer ↔ deal) ----------
 create table buyer_interest (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     deal_id uuid references deals(id) on delete cascade,
     buyer_id uuid references buyers(id),
     interest_status text default 'interested',  -- interested | reviewing | proposal_made | buyer_under_contract | passed
@@ -234,7 +234,7 @@ create table buyer_interest (
 
 -- ---------- Documents ----------
 create table documents (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     deal_id uuid references deals(id) on delete cascade,
     document_type text,
     file_name text not null,

@@ -80,7 +80,7 @@ grant execute on function phone_number_allowed(text) to authenticated, service_r
 -- 1. Calls
 -- ============================================================
 create table calls (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     call_sid text not null unique,            -- Twilio's parent CallSid
     direction text not null check (direction in ('outbound', 'inbound')),
     context text not null check (context in ('session', 'deal', 'inbound')),
@@ -383,7 +383,7 @@ $$;
 -- 3. Texting tables
 -- ============================================================
 create table sms_templates (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     name text not null unique,
     body text not null check (length(btrim(body)) > 0),
     sort_order integer not null default 0,
@@ -398,7 +398,7 @@ comment on table sms_templates is
   'Saved texts. Merge fields like {first_name} {company} {service} {my_name} are filled in by the app before queue_sms().';
 
 create table sms_messages (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     direction text not null check (direction in ('outbound', 'inbound')),
     deal_id uuid references deals(id) on delete set null,
     contact_id uuid references contacts(id) on delete set null,

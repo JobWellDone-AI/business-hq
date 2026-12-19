@@ -93,7 +93,7 @@ alter table cadences
   add column exit_tags text[] not null default '{not interested}'; -- any of these tags ends it
 
 create table lead_routes (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     sort_order integer not null default 0,
     match text not null default 'exact' check (match in ('exact', 'contains', 'starts_with')),
     tag text,
@@ -112,7 +112,7 @@ create unique index uq_lead_routes_one_fallback on lead_routes(is_fallback) wher
 create index idx_lead_routes_order on lead_routes(sort_order) where is_active;
 
 create table notifications (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     user_id uuid references auth.users(id),      -- null = everyone
     title text not null,
     body text,

@@ -59,7 +59,7 @@ as $$
 $$;
 
 create table companies (
-    id uuid primary key default uuid_generate_v4(),
+    id uuid primary key default gen_random_uuid(),
     name text not null check (btrim(name) <> ''),
     website text,
     domain text generated always as (company_domain(website)) stored,
