@@ -1,0 +1,15 @@
+# Read by `npx supabase config push`. Only the settings listed here are pushed.
+# Setup replaces site_url and adds the live site to additional_redirect_urls.
+project_id = "business-hq"
+
+[auth]
+site_url = "http://localhost:1420"
+additional_redirect_urls = ["http://localhost:1420/**"]
+# The app asks for 8+ characters; this makes the server insist too.
+minimum_password_length = 8
+
+[auth.email]
+# Accounts are created by the owner in Settings, and 0018 blocks everyone else.
+# Supabase's built-in email can't reach addresses outside your Supabase
+# organization, so leaving this on would stop you adding teammates.
+enable_confirmations = false

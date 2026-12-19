@@ -1,0 +1,13 @@
+{
+  "name": "business-hq-sql-tests",
+  "private": true,
+  "type": "module",
+  "description": "Runs the migrations + SQL behavior tests in PGlite (Postgres in WASM). Separate from the app so it adds no app dependencies.",
+  "scripts": {
+    "test": "node test-all.mjs",
+    "types": "node gentypes.mjs ../../src/lib/database.types.ts ../migrations/0*.sql"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.3.6"
+  }
+}

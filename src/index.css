@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* Brand colors: the whole app reads these, so rebranding means editing this block.
+   - ink: the dark color (top bar, sign-in panel, and the text on accent fills)
+   - canvas: the page background
+   - accent: highlight fill (active menu item, main buttons). It always carries ink
+     text, so keep it light or bright enough to read dark text on.
+   - spark: a small attention color (focus ring, link hover, one key figure)
+   Buttons, links and selected rows use Tailwind's emerald scale as the "primary"
+   color. To use another brand color, override --color-emerald-50 … --color-emerald-950
+   below with that color's 11 shades (50 lightest, 950 darkest). White text on 600
+   must reach 4.5:1 contrast. Neutrals are Tailwind's slate. Also recolor
+   public/favicon.svg (or replace it with the logo). */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-ink: #0f172a;
+  --color-canvas: #f8fafc;
+  --color-accent: #6ee7b7;
+  --color-spark: #f97316;
+
+  /* Primary buttons are white text on emerald-600: Tailwind's default (#059669) is
+     only 3.8:1, so 600/700 move one step darker to pass WCAG AA (4.5:1). */
+  --color-emerald-600: #047857;
+  --color-emerald-700: #065f46;
+}
+
+:focus-visible {
+  outline-color: var(--color-spark);
+}
+
+/* Deals board: always-visible scrollbars (macOS hides overlay scrollbars until you
+   scroll, so a wide board gave no hint it could scroll sideways). */
+.board-scroll::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+.board-scroll::-webkit-scrollbar-track {
+  background: var(--color-slate-100);
+}
+.board-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-slate-300);
+  border: 3px solid var(--color-slate-100);
+  border-radius: 9999px;
+}
+.board-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-400);
+}
+.board-scroll::-webkit-scrollbar-corner {
+  background: var(--color-slate-100);
+}

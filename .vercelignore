@@ -1,0 +1,19 @@
+# What `vercel deploy` must never upload. The CLI does not read .gitignore, and
+# its built-in list doesn't cover .env / .env.setup (the database password).
+.env
+.env.*
+*.csv
+*.xlsx
+leads/
+exports/
+backups/
+.claude/
+setup/
+supabase/
+node_modules/
+dist/
+*.pem
+*.p12
+*.key
+*service-account*.json
+*credentials*.json
