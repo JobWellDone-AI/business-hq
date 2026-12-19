@@ -73,5 +73,6 @@ Built with React, TypeScript, Tailwind, Vite and Supabase.
 
 ---
 
-Free to use. Provided as-is, without warranty. You own your accounts, your code and your data;
+Free to use under the [MIT License](LICENSE): use it, change it, share it. Provided as-is, without
+warranty. You own your accounts, your code and your data;
 JobWellDone AI has no access to them. Rather have us set it up with you? Email Jacob - jacob@jobwelldone.ai

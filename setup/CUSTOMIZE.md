@@ -11,6 +11,8 @@ The database is empty during setup, so starter rows can be deleted. **After go-l
 ## 1. Names, look and switches: `src/lib/brand.ts`, `index.html`, `src/index.css`
 
 - `APP_NAME`, `COMPANY_NAME`, `TAGLINE`; `<title>` in `index.html`.
+- Leave `LICENSE` as it is: the MIT License asks that its notice stays with every copy. The
+  owner's own changes are theirs.
 - `NAV_LABELS`: the menu words, also used as page headings ("Deals" → "Jobs").
 - `USE_COMPANIES`: `false` if they sell only to people/households.
 - `CURRENCY` / `LOCALE` (e.g. `"GBP"` / `"en-GB"`), `DEFAULT_TERM_MONTHS` for monthly pricing.
