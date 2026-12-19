@@ -74,4 +74,4 @@ Built with React, TypeScript, Tailwind, Vite and Supabase.
 ---
 
 Free to use. Provided as-is, without warranty. You own your accounts, your code and your data;
-JobWellDone AI has no access to them. Rather have us set it up with you? [jobwelldone.ai](https://jobwelldone.ai)
+JobWellDone AI has no access to them. Rather have us set it up with you? Email Jacob - jacob@jobwelldone.ai
